@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123a75"><link rel="manifest" href="manifest.json">
+<title>VOLTORA 2</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#10213b;background:#edf3fb}*{box-sizing:border-box}body{margin:0}.top{background:linear-gradient(135deg,#123a75,#1467b7);color:white;padding:28px 20px 24px;border-radius:0 0 26px 26px}.brand{font-size:28px;font-weight:900;letter-spacing:1px}.sub{opacity:.9;margin-top:5px}.wrap{max-width:680px;margin:auto;padding:16px}.card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #1b365b12}.status{font-size:22px;font-weight:800}.muted{color:#63738a;font-size:14px}.btn{border:0;border-radius:12px;padding:12px 16px;background:#1768b6;color:white;font-weight:700;font-size:16px;cursor:pointer}.btn.alt{background:#e4efff;color:#134c85}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,select{width:100%;padding:12px;border:1px solid #ccd7e6;border-radius:12px;font:inherit;margin:7px 0}h2{margin:0 0 12px;font-size:19px}.pill{background:#fff2d4;color:#875500;padding:5px 10px;border-radius:99px;font-size:13px;font-weight:700}.foot{text-align:center;color:#667;margin:22px 0;font-size:13px}.big{font-size:32px;font-weight:900}.item{padding:10px 0;border-bottom:1px solid #eef1f5}.item:last-child{border:0}.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">V⚡LTORA 2</div><div class="sub">ਸਾਡੇ ਖੇਤ · ਸਾਡੀ ਬਿਜਲੀ</div><div style="margin-top:14px"><span class="pill">Demo · Live PSPCL data not connected</span></div></header>
+<main class="wrap">
+<section class="card"><h2>ਬਿਜਲੀ ਸਥਿਤੀ / Power status</h2><div class="status" id="status">ਡਾਟਾ ਉਪਲਬਧ ਨਹੀਂ</div><div class="muted" id="feed">ਆਪਣਾ ਪਿੰਡ ਅਤੇ ਫੀਡਰ ਚੁਣੋ</div><p class="muted">ਇਹ ਡੈਮੋ ਐਪ ਹੈ। ਅਸਲੀ ਲਾਈਵ ਸਥਿਤੀ ਲਈ ਅਧਿਕਾਰਤ ਡਾਟਾ ਕਨੈਕਸ਼ਨ ਲੋੜੀਂਦਾ ਹੈ।</p></section>
+<section class="card"><h2>ਪਿੰਡ ਅਤੇ ਫੀਡਰ</h2><label>ਪਿੰਡ / Village</label><input id="village" placeholder="ਪਿੰਡ ਦਾ ਨਾਮ"><label>ਫੀਡਰ / Feeder</label><input id="feeder" placeholder="ਫੀਡਰ ਦਾ ਨਾਮ (ਜੇ ਪਤਾ ਹੋਵੇ)"><button class="btn" id="save">ਸੇਵ ਕਰੋ</button></section>
+<section class="card"><h2>ਆਊਟੇਜ ਅਲਰਟ / Schedule alerts</h2><p class="muted">ਅਲਰਟ ਸੈਟ ਕਰਨ ਲਈ ਸਮਾਂ ਅਤੇ ਬੰਦ/ਚਾਲੂ ਹੋਣ ਦੀ ਜਾਣਕਾਰੀ ਦਰਜ ਕਰੋ।</p><label>ਬਿਜਲੀ ਬੰਦ ਹੋਣ ਦਾ ਸਮਾਂ</label><input id="off" type="datetime-local"><label>ਬਿਜਲੀ ਵਾਪਸ ਆਉਣ ਦਾ ਸਮਾਂ</label><input id="on" type="datetime-local"><button class="btn" id="add">ਸਮਾਂ ਸੇਵ ਕਰੋ</button><div id="schedule"></div><div class="row" style="margin-top:12px"><button class="btn alt" id="notify">Notifications ਚਾਲੂ ਕਰੋ</button><button class="btn alt" id="clear">ਸਮਾਂ ਮਿਟਾਓ</button></div></section>
+<section class="card"><h2>ਸਹਾਇਤਾ / Help</h2><p>ਬਿਜਲੀ ਸਬੰਧੀ ਜਾਣਕਾਰੀ ਅਤੇ ਸ਼ਿਕਾਇਤ ਲਈ PSPCL ਦੇ ਅਧਿਕਾਰਤ ਸਰੋਤ ਵਰਤੋ।</p><a href="https://www.pspcl.in/" target="_blank" rel="noopener">PSPCL website</a></section>
+<div class="foot">VOLTORA 2 · Prototype · ਅਧਿਕਾਰਤ ਲਾਈਵ ਡਾਟਾ ਨਹੀਂ</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let schedule=JSON.parse(localStorage.getItem('v2schedule')||'[]');let lastNotified=JSON.parse(localStorage.getItem('v2notified')||'{}');
+$('village').value=localStorage.getItem('v2village')||'';$('feeder').value=localStorage.getItem('v2feeder')||'';
+function feed(){let v=$('village').value||'—',f=$('feeder').value||'—';$('feed').textContent='ਪਿੰਡ: '+v+' · ਫੀਡਰ: '+f}
+$('save').onclick=()=>{localStorage.setItem('v2village',$('village').value);localStorage.setItem('v2feeder',$('feeder').value);feed();$('status').textContent='ਡਾਟਾ ਉਪਲਬਧ ਨਹੀਂ';alert('ਪਿੰਡ/ਫੀਡਰ ਸੇਵ ਹੋ ਗਿਆ')};feed();
+function render(){let el=$('schedule');el.innerHTML=schedule.length?'':'<p class="muted">ਕੋਈ ਸਮਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤਾ।</p>';schedule.forEach((s,i)=>{let d=document.createElement('div');d.className='item';d.textContent='ਬੰਦ: '+new Date(s.off).toLocaleString()+' · ਵਾਪਸੀ: '+new Date(s.on).toLocaleString();el.appendChild(d)})}render();
+$('add').onclick=()=>{let off=$('off').value,on=$('on').value;if(!off||!on||new Date(on)<=new Date(off)){alert('ਕਿਰਪਾ ਕਰਕੇ ਦੋਵੇਂ ਸਹੀ ਸਮੇਂ ਭਰੋ');return}schedule.push({off:new Date(off).toISOString(),on:new Date(on).toISOString()});localStorage.setItem('v2schedule',JSON.stringify(schedule));$('off').value='';$('on').value='';render();alert('Schedule saved. 15-minute reminders are checked while this app is open.')};
+$('notify').onclick=async()=>{if(!('Notification'in window)){alert('ਇਸ browser ਵਿੱਚ notifications support ਨਹੀਂ');return}let p=await Notification.requestPermission();alert(p==='granted'?'Notifications permission ਮਿਲ ਗਈ':'Notifications permission ਨਹੀਂ ਮਿਲੀ')};
+$('clear').onclick=()=>{schedule=[];localStorage.removeItem('v2schedule');render()};
+function check(){if(Notification.permission!=='granted')return;let now=Date.now();schedule.forEach((s,i)=>{[['off',s.off,'ਬਿਜਲੀ 15 ਮਿੰਟ ਵਿੱਚ ਬੰਦ ਹੋ ਸਕਦੀ ਹੈ'],['on',s.on,'ਬਿਜਲੀ 15 ਮਿੰਟ ਵਿੱਚ ਵਾਪਸ ਆ ਸਕਦੀ ਹੈ']].forEach(([k,t,msg])=>{let delta=new Date(t).getTime()-now,key=i+k;if(delta>0&&delta<=15*60*1000&&!lastNotified[key]){new Notification('VOLTORA 2',{body:msg});lastNotified[key]=true;localStorage.setItem('v2notified',JSON.stringify(lastNotified))}})})}setInterval(check,60000);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
